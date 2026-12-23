@@ -11,7 +11,7 @@ import { Heart, Brush, HandHeart, ScanHeart } from 'lucide-react';
 
 // Importa as imagens da pasta assets
 const images = Object.values(
-    import.meta.glob<{ default: string }>('../assets/*.{png,jpg,jpeg,svg}', { eager: true })
+    import.meta.glob<{ default: string }>('../assets/*.{png,jpg,jpeg,svg,PNG,JPG,JPEG}', { eager: true })
 ).map((module) => module.default);
 
 const Carrossel: React.FC = () => {
