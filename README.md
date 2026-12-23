@@ -25,7 +25,8 @@ A beautiful interactive web application built to celebrate special moments in a 
 - **TypeScript**
 - **Vite** - For fast development and building
 - **TailwindCSS** - For modern, utility-first styling
-- **Ant Design** - For UI components
+- **Swiper** - For the photo carousel
+- **Lucide** - For icons
 - **PostCSS** - For CSS processing
 - **GitHub Actions** - For CI/CD pipeline
 - **GitHub Pages** - For hosting
@@ -57,7 +58,7 @@ git clone https://github.com/PedroBolson/Momentos-Especiais.git
 cd Momentos-Especiais
 ```
 
-2. **Install dependencies**
+2. **Install dependencies** (requires Node.js 22.12+ or 24)
 
 ```bash
 npm install

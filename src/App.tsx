@@ -23,7 +23,6 @@ function App() {
 
       if (playPromise !== undefined) {
         playPromise
-        playPromise
           .then(() => {
             setIsPlaying(true);
             setShowPrompt(false);

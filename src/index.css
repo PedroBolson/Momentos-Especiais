@@ -510,13 +510,14 @@
 
 .carousel-swiper .swiper-button-next:hover,
 .carousel-swiper .swiper-button-prev:hover {
-    background: #ec4899;
+    background: #ec4899 !important;
+    color: white !important;
     transform: scale(1.1);
 }
 
-.carousel-swiper .swiper-button-next:hover::after,
-.carousel-swiper .swiper-button-prev:hover::after {
-    color: white;
+.carousel-swiper .swiper-navigation-icon {
+    width: 24px;
+    height: 24px;
 }
 
 /* ============================================

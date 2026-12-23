@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Heart, Sparkles } from 'lucide-react';
 
 // Função para embaralhar um array
@@ -71,23 +71,24 @@ const gerarMensagemRomantica = (): string => {
     return `Eu te amo ${intens}! Você é a pessoa ${adjet} do meu mundo e te amo mais do que ${comp}.`;
 };
 
+// Retorna a mensagem salva de hoje ou gera (e salva) uma nova
+const obterMensagemDoDia = (): string => {
+    const hoje = new Date().toISOString().split('T')[0]; // Obtém a data atual no formato 'YYYY-MM-DD'
+    const dataArmazenada = localStorage.getItem('dataMensagem');
+    const mensagemArmazenada = localStorage.getItem('mensagemRomantica');
+
+    if (dataArmazenada === hoje && mensagemArmazenada) {
+        return mensagemArmazenada;
+    }
+
+    const novaMensagem = gerarMensagemRomantica();
+    localStorage.setItem('mensagemRomantica', novaMensagem);
+    localStorage.setItem('dataMensagem', hoje);
+    return novaMensagem;
+};
+
 const MensagemRomantica: React.FC = () => {
-    const [mensagem, setMensagem] = useState<string>('');
-
-    useEffect(() => {
-        const hoje = new Date().toISOString().split('T')[0]; // Obtém a data atual no formato 'YYYY-MM-DD'
-        const dataArmazenada = localStorage.getItem('dataMensagem');
-        const mensagemArmazenada = localStorage.getItem('mensagemRomantica');
-
-        if (dataArmazenada === hoje && mensagemArmazenada) {
-            setMensagem(mensagemArmazenada);
-        } else {
-            const novaMensagem = gerarMensagemRomantica();
-            setMensagem(novaMensagem);
-            localStorage.setItem('mensagemRomantica', novaMensagem);
-            localStorage.setItem('dataMensagem', hoje);
-        }
-    }, []);
+    const [mensagem] = useState(obterMensagemDoDia);
 
     return (
         <div className="w-full">

@@ -14,8 +14,5 @@ export default defineConfig(({ mode }) => ({
       : '/', // dev local
   build: {
     emptyOutDir: true
-  },
-  optimizeDeps: {
-    include: ['react-multi-carousel']
   }
 }))

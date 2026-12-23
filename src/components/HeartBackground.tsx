@@ -1,15 +1,18 @@
+const sizes = [14, 18, 22, 26, 30, 34];
+const speeds = [12, 16, 20, 24, 28, 32];
+
+// Corações com propriedades aleatórias, sorteadas uma única vez para que
+// não mudem de posição quando a página renderiza de novo
+const heartConfigs = Array.from({ length: 25 }, () => ({
+    delays: Math.random() * 10,
+    positions: Math.random() * 100,
+    rotationSpeed: Math.random() * 2 + 1,
+    size: sizes[Math.floor(Math.random() * sizes.length)],
+    speed: speeds[Math.floor(Math.random() * speeds.length)],
+}));
+
 function HeartBackground() {
-    // Criar mais corações com propriedades aleatórias
-    const hearts = Array.from({ length: 25 }, (_, index) => {
-        const sizes = [14, 18, 22, 26, 30, 34];
-        const speeds = [12, 16, 20, 24, 28, 32];
-        const delays = Math.random() * 10;
-        const positions = Math.random() * 100;
-        const rotationSpeed = Math.random() * 2 + 1;
-
-        const size = sizes[Math.floor(Math.random() * sizes.length)];
-        const speed = speeds[Math.floor(Math.random() * speeds.length)];
-
+    const hearts = heartConfigs.map(({ delays, positions, rotationSpeed, size, speed }, index) => {
         return (
             <div
                 key={index}

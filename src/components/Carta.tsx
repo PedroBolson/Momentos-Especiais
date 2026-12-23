@@ -1,17 +1,31 @@
 import React, { useState } from 'react';
 import { Mail, Heart, Sparkles } from 'lucide-react';
 
+// Sorteia as posições das pétalas e estrelas do efeito de abertura
+const criarEfeito = () => ({
+    petalas: Array.from({ length: 20 }, () => ({
+        delay: Math.random() * 3,
+        x: Math.random() * 100,
+        rotation: Math.random() * 360,
+    })),
+    estrelas: Array.from({ length: 12 }, () => ({
+        delay: Math.random() * 2,
+        x: 10 + Math.random() * 80,
+        y: 10 + Math.random() * 80,
+    })),
+});
+
 const Carta: React.FC = () => {
     const [isOpen, setIsOpen] = useState(false);
-    const [showFireworks, setShowFireworks] = useState(false);
+    const [efeito, setEfeito] = useState<ReturnType<typeof criarEfeito> | null>(null);
 
     const toggleCarta = () => {
         setIsOpen(!isOpen);
 
         // Se estiver abrindo a carta, mostrar efeito especial
         if (!isOpen) {
-            setShowFireworks(true);
-            setTimeout(() => setShowFireworks(false), 5000);
+            setEfeito(criarEfeito());
+            setTimeout(() => setEfeito(null), 5000);
         }
     };
 
@@ -30,7 +44,7 @@ const Carta: React.FC = () => {
             </div>            {/* Letter Container */}
             <div className="flex flex-col items-center relative">
                 {/* Efeito especial de abertura - bem atrás da carta */}
-                {showFireworks && (
+                {efeito && (
                     <div className="fixed inset-0 pointer-events-none z-0">{/* z-index muito baixo para ficar atrás de tudo */}
                         {/* Pulse de luz dourada expansivo */}
                         <div className="absolute inset-0 animate-golden-pulse opacity-60"></div>
@@ -50,11 +64,7 @@ const Carta: React.FC = () => {
                         ))}
 
                         {/* Chuva de pétalas de rosa */}
-                        {Array.from({ length: 20 }).map((_, i) => {
-                            const delay = Math.random() * 3;
-                            const x = Math.random() * 100;
-                            const rotation = Math.random() * 360;
-
+                        {efeito.petalas.map(({ delay, x, rotation }, i) => {
                             return (
                                 <div
                                     key={`petal-${i}`}
@@ -72,11 +82,7 @@ const Carta: React.FC = () => {
                         })}
 
                         {/* Estrelas brilhantes que piscam */}
-                        {Array.from({ length: 12 }).map((_, i) => {
-                            const delay = Math.random() * 2;
-                            const x = 10 + Math.random() * 80;
-                            const y = 10 + Math.random() * 80;
-
+                        {efeito.estrelas.map(({ delay, x, y }, i) => {
                             return (
                                 <div
                                     key={`star-${i}`}

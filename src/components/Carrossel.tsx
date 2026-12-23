@@ -11,8 +11,8 @@ import { Heart, Brush, HandHeart, ScanHeart } from 'lucide-react';
 
 // Importa as imagens da pasta assets
 const images = Object.values(
-    import.meta.glob('../assets/*.{png,jpg,jpeg,svg}', { eager: true })
-).map((module: any) => module.default);
+    import.meta.glob<{ default: string }>('../assets/*.{png,jpg,jpeg,svg}', { eager: true })
+).map((module) => module.default);
 
 const Carrossel: React.FC = () => {
     return (
@@ -59,9 +59,10 @@ const Carrossel: React.FC = () => {
                         '--swiper-navigation-color': '#ec4899',
                         '--swiper-pagination-color': '#ec4899',
                         '--swiper-navigation-size': '24px',
+                        '--swiper-navigation-sides-offset': '10px',
                         paddingBottom: '60px',
                         paddingTop: '20px',
-                    } as any}
+                    } as React.CSSProperties}
                 >
                     {images.map((image, idx) => (
                         <SwiperSlide key={idx} style={{ width: '320px', height: '400px' }}>
